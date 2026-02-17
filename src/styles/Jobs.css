@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+.jobs-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.jobs-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #0a3d62;
+  margin-bottom: 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.jobs-title::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(135deg, #0a3d62, #40739e);
+  margin: 0.5rem auto 0;
+  border-radius: 2px;
+}
+
+.jobs-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.job-card {
+  background: #ffffff;
+  padding: 1.8rem;
+  border-radius: 18px;
+  border: 1px solid #eee;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 230px;
+}
+
+.job-card:hover {
+  transform: translateY(-6px);
+  border-color: #0a3d62;
+  box-shadow: 0 10px 28px rgba(10,61,98,0.15);
+}
+
+.job-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #0a3d62;
+  margin-bottom: 0.6rem;
+}
+
+.job-company {
+  font-size: 1rem;
+  color: #444;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.job-location,
+.job-type {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.job-location::before {
+  content: "📍";
+}
+
+.job-type::before {
+  content: "💼";
+}
+
+.apply-btn {
+  align-self: flex-start;
+  margin-top: auto;
+  background: linear-gradient(135deg, #0a3d62, #40739e);
+  color: #fff;
+  padding: 0.55rem 1.4rem;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.apply-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(10,61,98,0.3);
+}
+
+.no-jobs {
+  text-align: center;
+  color: #555;
+  font-size: 1rem;
+  grid-column: 1/-1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .jobs-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.job-alert-banner {
+  background: #1d4ed8;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin: 15px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.job-alert-banner p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.refresh-btn {
+  background: white;
+  color: #1d4ed8;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
+
+.refresh-btn:hover {
+  background: #f3f4f6;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.job-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 0.8rem;
+}
+
+.job-actions .apply,
+.job-actions .remove-btn {
+  flex: 1;
+  text-align: center;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+/* View Job button */
+.job-actions .apply {
+  background: #007bff;
+  color: #fff;
+  text-decoration: none;
+  border: none;
+}
+.job-actions .apply:hover {
+  background: #0056b3;
+}
+
+/* Remove button */
+.job-actions .remove-btn {
+  background: #ff4d4f;
+  color: #fff;
+  border: none;
+}
+.job-actions .remove-btn:hover {
+  background: #cc0000;
+}

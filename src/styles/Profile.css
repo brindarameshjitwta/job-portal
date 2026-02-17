@@ -1,0 +1,340 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+.alt-profile-wrapper {
+  max-width: 1200px;
+  margin: auto;
+  padding: 2rem 1rem;
+}
+
+/* ---------------- Hero Section ---------------- */
+.profile-hero {
+  display: flex;
+  align-items: center;
+  background: url('https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+  padding: 3rem 2rem;
+  border-radius: 20px;
+  color: #fff;
+  flex-wrap: wrap;
+  gap: 2rem;
+  position: relative;
+}
+
+.profile-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 75, 150, 0.6); /* overlay for better readability */
+  border-radius: 20px;
+  z-index: 0;
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  z-index: 1;
+  position: relative;
+}
+
+.hero-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.hero-name {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.hero-email {
+  font-size: 1rem;
+  margin-top: 0.3rem;
+  opacity: 0.9;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: #007BFF;
+  color: #fff;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  margin-top: 0.5rem;
+  border: none;
+}
+
+.btn:hover {
+  background: #0056b3;
+}
+
+.upload-btn input {
+  display: none;
+}
+
+/* ---------------- Main Section ---------------- */
+.profile-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+/* Jobs Section */
+.jobs-section {
+  background: #f5f8ff;
+  padding: 1rem;
+  border-radius: 16px;
+  box-shadow: 0px 10px 20px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.jobs-section h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.jobs-section.collapsed .jobs-grid {
+  display: none;
+}
+.jobs-section h3 {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.jobs-section .arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.jobs-section:not(.collapsed) .arrow {
+  transform: rotate(90deg); /* ▶ becomes ▼ when expanded */
+}
+
+/* Jobs Grid */
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+/* Job Card */
+.job-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.job-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+}
+
+.job-card h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.job-card p {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-bottom: 0.2rem;
+}
+
+.job-card a {
+  display: inline-block;
+  margin-top: auto;
+  font-size: 0.85rem;
+  color: #fff;
+  background: #007BFF;
+  padding: 0.5rem;
+  text-align: center;
+  border-radius: 6px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.job-card a:hover {
+  background: #0056b3;
+}
+
+/* Empty message */
+.empty-msg {
+  text-align: center;
+  color: #aaa;
+  padding: 1rem 0;
+}
+
+/* ---------------- Responsive ---------------- */
+@media screen and (max-width: 768px) {
+  .profile-hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1rem;
+  }
+
+  .hero-content {
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .jobs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Jobs Filter Bar - Responsive */
+.jobs-filter-bar {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+/* Input and Select */
+.jobs-filter-bar input,
+.jobs-filter-bar select {
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  flex: 1; /* allow it to grow */
+  min-width: 180px; /* minimum width for desktop */
+}
+
+.jobs-filter-bar input:focus,
+.jobs-filter-bar select:focus {
+  outline: none;
+  border-color: #1d4ed8;
+  box-shadow: 0 0 5px rgba(29, 78, 216, 0.4);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .jobs-filter-bar {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .jobs-filter-bar input,
+  .jobs-filter-bar select {
+    width: 100%; /* full width on mobile */
+    min-width: 0;
+  }
+}
+
+/* Optional: make buttons full width on mobile */
+@media (max-width: 480px) {
+  .btn-view {
+    width: 100%;
+    text-align: center;
+  }
+}
+.analytics-section {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 2rem 0;
+}
+
+
+
+.weekly-charts {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.chart {
+  background: #f5f8ff;
+  padding: 1rem;
+  border-radius: 16px;
+  flex: 1;
+  min-width: 250px;
+  box-shadow: 0px 8px 15px rgba(0,0,0,0.05);
+}
+
+.chart h4 {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.5rem;
+  height: 120px; /* max bar height */
+}
+
+.bar-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bar {
+  width: 20px;
+  border-radius: 8px 8px 0 0;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.bar.applied {
+  background: #4ade80; /* green */
+}
+
+.bar.viewed {
+  background: #60a5fa; /* blue */
+}
+
+.bar:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+.day {
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  color: #555;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .weekly-charts {
+    flex-direction: column;
+  }
+}

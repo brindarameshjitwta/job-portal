@@ -1,0 +1,86 @@
+/* JobCard.css */
+
+.jobs-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem 1.2rem;
+  margin: 1rem 0;
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover effect */
+.jobs-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0px 12px 25px rgba(0, 0, 0, 0.12);
+  background: #f0f4f8;
+}
+
+/* Job Title */
+.title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  color: #0a3d62;
+  transition: color 0.3s ease;
+}
+
+.jobs-card:hover .title {
+  color: #1e90ff;
+}
+
+/* Company / Location / Type */
+.company,
+.location {
+  font-size: 0.95rem;
+  color: #555;
+  margin: 0.3rem 0;
+}
+
+/* Job type as badge */
+.type {
+  display: inline-block;
+  background: #d0e0ff;
+  color: #0a3d62;
+  padding: 0.25rem 0.6rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+/* View Details button */
+.apply {
+  background: linear-gradient(135deg, #0a3d62, #1e90ff);
+  color: #fff;
+  padding: 0.7rem 1.4rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: block; /* ensures it is on its own line */
+  width: 100%;
+  text-align: center;
+}
+
+.apply:hover {
+  background: linear-gradient(135deg, #1e90ff, #0a3d62);
+  transform: translateY(-2px);
+  box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.15);
+}
+.remote-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #0a3d62;
+  color: #fff;
+  padding: 0.25rem 0.7rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}

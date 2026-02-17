@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+.about-container {
+  position: relative;
+  margin: 1rem auto;
+  max-width: 1200px;
+  padding: 3rem 2rem;
+  border-radius: 25px;
+  background: #f9f9f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  overflow: hidden;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+  font-family: 'Poppins', sans-serif;
+  animation: fadeInUp 1s ease forwards;
+}
+
+/* Subtle background shapes */
+.about-container::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: -30px;
+  width: 120px;
+  height: 120px;
+  background: rgba(0,123,255,0.15);
+  border-radius: 50%;
+  z-index: 0;
+  animation: float 6s ease-in-out infinite alternate;
+}
+
+.about-container::after {
+  content: '';
+  position: absolute;
+  bottom: -35px;
+  right: -35px;
+  width: 150px;
+  height: 150px;
+  background: rgba(0,123,255,0.12);
+  border-radius: 50%;
+  z-index: 0;
+  animation: float 7s ease-in-out infinite alternate-reverse;
+}
+
+/* Floating animation */
+@keyframes float {
+  from { transform: translateY(0) translateX(0); }
+  to { transform: translateY(10px) translateX(10px); }
+}
+
+/* Fade-in container */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Content */
+.about-content {
+  flex: 1;
+  min-width: 260px;
+  max-width: 550px;
+  position: relative;
+  z-index: 1;
+}
+
+.about-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color:  #0a3d62;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  animation: fadeInText 1s ease forwards;
+}
+
+.about-text {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #333;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeInText 1s 0.3s ease forwards;
+}
+
+.about-btn {
+  display: inline-block;
+  background: linear-gradient(135deg,  #0a3d62, #0056b3);
+  color: #fff;
+  padding: 0.7rem 1.8rem;
+  border-radius: 35px;
+  font-weight: 600;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,123,255,0.4);
+}
+
+/* Image */
+.about-img {
+  flex: 1;
+  min-width: 280px;
+  max-width: 500px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  animation: fadeInImage 1s 0.5s ease forwards;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+}
+
+.about-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Text fade-in */
+@keyframes fadeInText {
+  to { opacity: 1; }
+}
+
+/* Image fade-in */
+@keyframes fadeInImage {
+  from { opacity: 0; transform: scale(0.95) translateY(15px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-container {
+    flex-direction: column-reverse;
+    padding: 2.5rem 2rem;
+  }
+  .about-title {
+    font-size: 2rem;
+    text-align: center;
+  }
+  .about-text {
+    font-size: 0.95rem;
+    text-align: center;
+  }
+  .about-btn {
+    display: block;
+    margin: 0 auto;
+  }
+  .about-img {
+    max-width: 400px;
+    margin-bottom: 1.5rem;
+  }
+}
